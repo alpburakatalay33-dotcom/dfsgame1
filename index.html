@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MazeX v3.1.7</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="header">
+    <h1>MazeX <span style="color: var(--primary);">v3.1.7</span></h1>
+    <p>Ok tuşlarıyla hedefe ulaş, hızını ve verimliliğini test et!</p>
+</div>
+
+<div class="main-layout">
+    <div>
+        <div id="maze"></div>
+        <div class="controls">
+            <button class="btn btn-blue" onclick="startDFS()">DFS Simülasyonu</button>
+            <button class="btn btn-outline" onclick="resetGame()">Yeniden Başlat</button>
+        </div>
+    </div>
+
+    <div class="card">
+        <h3>🏆 En İyi 10 Skor</h3>
+        <table class="ranking-table">
+            <thead>
+                <tr><th>#</th><th>Oyuncu</th><th>Süre</th><th>TPS</th><th>Verimlilik</th></tr>
+            </thead>
+            <tbody id="rankingBody"></tbody>
+        </table>
+        
+        <div id="statsBox">
+            <strong>Son Yarış İstatistikleri:</strong><br>
+            <span id="statTPS"></span><br>
+            <span id="statEff"></span>
+        </div>
+    </div>
+</div>
+
+<div class="admin-panel">
+    <hr>
+    <p style="font-size: 13px;">Admin Paneli</p>
+    <input type="password" id="adminKey" placeholder="Şifre">
+    <button class="btn btn-red" style="padding: 8px 15px;" onclick="massDelete()">Tümünü Sil</button>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
